@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+個人ポートフォリオサイト。Next.js (App Router) + Vercel で動作し、GitHub リポジトリの自動スキャンと AI による更新提案機能を備える。
 
-First, run the development server:
+## 構成
+
+| 要素 | 技術 |
+|---|---|
+| フレームワーク | Next.js 16 (App Router) / Fluid Compute |
+| DB | Neon Postgres (Vercel Marketplace) + Drizzle ORM |
+| 認証 | Clerk (Vercel Marketplace) — 管理画面のみ |
+| AI | Vercel AI Gateway 経由の Claude (`anthropic/claude-opus-4-8`) |
+| スパム対策 | Vercel BotID (連絡先フォーム) |
+| 定期実行 | Vercel Cron (毎日 6:00 JST に GitHub スキャン) |
+
+## ページ
+
+- 公開: ホーム `/`・作品一覧 `/works`・作品詳細 `/works/[slug]`・自己紹介 `/about`・経歴 `/career`・スキル `/skills`・更新履歴 `/updates`・連絡先 `/contact`
+- 管理画面: `/admin` 以下(Clerk サインイン + `ADMIN_EMAILS` のメールアドレスのみアクセス可。スマホ対応)
+
+## 編集フロー
+
+1. **自動提案**: Cron (または管理画面の「今すぐスキャン」) が GitHub をスキャン
+   - `GITHUB_USERNAME` の公開リポジトリに新規リポジトリ → 「新しい作品」の追加提案
+   - 掲載済み作品のリポジトリが更新 (README 変更等) → 「説明文の更新案」
+   - private リポジトリ (`PRIVATE_REPOS`) も専用 read-only PAT で監視。AI に渡すのは README・説明・コミットメッセージのみ
+2. 提案は即公開されず **pending** として保存され、`/admin/proposals` に一覧表示
+3. 管理画面で内容を確認・編集し「承認して公開に反映」した時点で初めて公開コンテンツに反映(却下も可)
+4. 手動編集: 作品・プロフィール・スキル・経歴・更新履歴はすべて `/admin` から直接 CRUD 可能
+
+## セットアップ
 
 ```bash
+npm install
+# Vercel 統合 (Neon / Clerk) を接続して環境変数を取得
+vercel link && vercel env pull .env.local
+# スキーマ反映と初期データ投入
+npm run db:push
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+環境変数の一覧は [.env.example](.env.example) を参照。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### private リポジトリ「貯金彼女」の監視設定
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. GitHub → Settings → Developer settings → Fine-grained personal access tokens で、対象リポジトリのみ・Contents: Read-only の PAT を発行
+2. Vercel の環境変数に `GITHUB_PRIVATE_TOKEN`(発行した PAT)と `PRIVATE_REPOS`(`owner/repo-name`)を設定
+3. `/admin/works` で「貯金彼女」の「監視対象 GitHub リポジトリ」に同じ `owner/repo-name` を設定
 
-## Learn More
+## スクリプト
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| コマンド | 内容 |
+|---|---|
+| `npm run dev` | 開発サーバー |
+| `npm run build` | 本番ビルド |
+| `npm run db:push` | Drizzle スキーマを DB に反映 |
+| `npm run db:seed` | 初期データ投入(冪等) |
