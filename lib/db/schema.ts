@@ -41,6 +41,10 @@ export const works = pgTable("works", {
   liveUrl: text("live_url"),
   appStoreUrl: text("app_store_url"),
   playStoreUrl: text("play_store_url"),
+  /** デモ動画 (YouTube など) */
+  demoUrl: text("demo_url"),
+  /** 紹介記事・受賞告知など */
+  articleUrl: text("article_url"),
   imageUrl: text("image_url"),
   /** 代表作としてピックアップ表示する */
   featured: boolean("featured").notNull().default(false),

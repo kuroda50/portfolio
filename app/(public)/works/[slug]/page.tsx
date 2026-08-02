@@ -13,10 +13,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: work?.title ?? "作品詳細" };
 }
 
-const linkLabels: Array<{ key: "repoUrl" | "liveUrl" | "appStoreUrl" | "playStoreUrl"; label: string }> = [
+type LinkKey =
+  | "repoUrl"
+  | "liveUrl"
+  | "appStoreUrl"
+  | "playStoreUrl"
+  | "demoUrl"
+  | "articleUrl";
+
+const linkLabels: Array<{ key: LinkKey; label: string }> = [
   { key: "liveUrl", label: "サイトを見る" },
   { key: "appStoreUrl", label: "App Store" },
   { key: "playStoreUrl", label: "Google Play" },
+  { key: "demoUrl", label: "デモ動画" },
+  { key: "articleUrl", label: "紹介記事" },
   { key: "repoUrl", label: "GitHub" },
 ];
 

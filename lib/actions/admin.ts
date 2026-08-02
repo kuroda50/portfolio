@@ -105,6 +105,8 @@ export async function saveWork(
     liveUrl: strOrNull(formData.get("liveUrl")),
     appStoreUrl: strOrNull(formData.get("appStoreUrl")),
     playStoreUrl: strOrNull(formData.get("playStoreUrl")),
+    demoUrl: strOrNull(formData.get("demoUrl")),
+    articleUrl: strOrNull(formData.get("articleUrl")),
     imageUrl: strOrNull(formData.get("imageUrl")),
     featured: formData.get("featured") === "on",
     published: formData.get("published") === "on",

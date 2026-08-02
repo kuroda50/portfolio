@@ -87,6 +87,22 @@ export function WorkForm({ work }: { work?: Work }) {
             className={inputClass}
           />
         </Field>
+        <Field label="デモ動画 URL">
+          <input
+            name="demoUrl"
+            type="url"
+            defaultValue={work?.demoUrl ?? ""}
+            className={inputClass}
+          />
+        </Field>
+        <Field label="紹介記事 URL">
+          <input
+            name="articleUrl"
+            type="url"
+            defaultValue={work?.articleUrl ?? ""}
+            className={inputClass}
+          />
+        </Field>
         <Field label="画像 URL">
           <input
             name="imageUrl"
