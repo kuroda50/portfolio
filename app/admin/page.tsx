@@ -1,6 +1,7 @@
 import { count, desc, eq } from "drizzle-orm";
 import Link from "next/link";
 import { ScanButton } from "@/components/admin/scan-button";
+import { formatDateTime } from "@/lib/date";
 import {
   contactMessages,
   db,
@@ -79,7 +80,7 @@ export default async function AdminDashboardPage() {
         </p>
         {lastScan[0] && (
           <p className="text-xs text-muted">
-            最終スキャン: {lastScan[0].lastScannedAt.toLocaleString("ja-JP")}
+            最終スキャン: {formatDateTime(lastScan[0].lastScannedAt)}
           </p>
         )}
         <ScanButton />

@@ -1,6 +1,7 @@
 import { desc } from "drizzle-orm";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { deleteMessage, toggleMessageRead } from "@/lib/actions/admin";
+import { formatDateTime } from "@/lib/date";
 import { contactMessages, db } from "@/lib/db";
 
 export default async function AdminMessagesPage() {
@@ -37,7 +38,7 @@ export default async function AdminMessagesPage() {
                   {msg.email}
                 </a>
                 <span className="ml-auto text-xs text-muted">
-                  {msg.createdAt.toLocaleString("ja-JP")}
+                  {formatDateTime(msg.createdAt)}
                 </span>
               </div>
               <p className="whitespace-pre-line text-sm">{msg.message}</p>

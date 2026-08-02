@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Markdown } from "@/components/markdown";
+import { formatDate } from "@/lib/date";
 import { getPublishedUpdates } from "@/lib/queries";
 
 export const metadata: Metadata = { title: "更新履歴・近況" };
@@ -20,7 +21,7 @@ export default async function UpdatesPage() {
               className="rounded-xl border border-border bg-card p-5"
             >
               <time className="text-xs text-muted">
-                {update.date.toLocaleDateString("ja-JP")}
+                {formatDate(update.date)}
               </time>
               <h2 className="mt-1 text-lg font-semibold">{update.title}</h2>
               {update.body && (

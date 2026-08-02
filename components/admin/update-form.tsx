@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { saveUpdate, type ActionState } from "@/lib/actions/admin";
+import { toDateInputValue } from "@/lib/date";
 import {
   CheckboxField,
   Field,
@@ -12,12 +13,6 @@ import {
 import type { Update } from "@/lib/db";
 
 const initialState: ActionState = { ok: false };
-
-function toDateInputValue(date: Date | undefined): string {
-  const d = date ?? new Date();
-  const offset = d.getTimezoneOffset() * 60000;
-  return new Date(d.getTime() - offset).toISOString().slice(0, 10);
-}
 
 export function UpdateForm({ update }: { update?: Update }) {
   const [state, formAction] = useActionState(saveUpdate, initialState);
@@ -38,7 +33,7 @@ export function UpdateForm({ update }: { update?: Update }) {
           <input
             name="date"
             type="date"
-            defaultValue={toDateInputValue(update?.date)}
+            defaultValue={toDateInputValue(update?.date ?? new Date())}
             className={inputClass}
           />
         </Field>

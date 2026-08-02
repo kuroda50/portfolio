@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProposalReviewForm } from "@/components/admin/proposal-review-form";
+import { formatDateTime } from "@/lib/date";
 import { db, proposals, works } from "@/lib/db";
 
 const typeLabels = {
@@ -72,7 +73,7 @@ export default async function ProposalDetailPage({
         <p className="text-muted">
           この提案は処理済みです(
           {proposal.status === "approved" ? "承認" : "却下"}:{" "}
-          {proposal.reviewedAt?.toLocaleString("ja-JP")})。
+          {proposal.reviewedAt && formatDateTime(proposal.reviewedAt)})。
         </p>
       )}
     </div>

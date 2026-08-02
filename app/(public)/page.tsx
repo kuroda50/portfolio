@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WorkCard } from "@/components/work-card";
+import { formatDate } from "@/lib/date";
 import { getProfile, getPublishedUpdates, getPublishedWorks } from "@/lib/queries";
 
 export default async function HomePage() {
@@ -89,7 +90,7 @@ export default async function HomePage() {
                 className="rounded-lg border border-border bg-card px-4 py-3"
               >
                 <time className="text-xs text-muted">
-                  {update.date.toLocaleDateString("ja-JP")}
+                  {formatDate(update.date)}
                 </time>
                 <p className="font-medium">{update.title}</p>
               </li>

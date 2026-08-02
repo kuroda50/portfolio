@@ -2,6 +2,7 @@ import { desc } from "drizzle-orm";
 import Link from "next/link";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { deleteProposal } from "@/lib/actions/admin";
+import { formatDate } from "@/lib/date";
 import { db, proposals, type Proposal } from "@/lib/db";
 
 const typeLabels: Record<Proposal["type"], string> = {
@@ -44,7 +45,7 @@ export default async function AdminProposalsPage() {
             <span className="text-xs text-muted">{proposal.githubRepo}</span>
           )}
           <span className="ml-auto text-xs text-muted">
-            {proposal.createdAt.toLocaleDateString("ja-JP")}
+            {formatDate(proposal.createdAt)}
           </span>
         </div>
         <p className="font-medium">{proposal.title}</p>

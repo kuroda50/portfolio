@@ -2,6 +2,7 @@ import { desc } from "drizzle-orm";
 import Link from "next/link";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { deleteUpdate } from "@/lib/actions/admin";
+import { formatDate } from "@/lib/date";
 import { db, updates } from "@/lib/db";
 
 export default async function AdminUpdatesPage() {
@@ -32,7 +33,7 @@ export default async function AdminUpdatesPage() {
             >
               <div className="min-w-0">
                 <p className="text-xs text-muted">
-                  {update.date.toLocaleDateString("ja-JP")}
+                  {formatDate(update.date)}
                 </p>
                 <p className="truncate font-medium">
                   {update.title}
