@@ -38,7 +38,7 @@ export function CareerForm({ entry }: { entry?: CareerEntry }) {
             className={inputClass}
           />
         </Field>
-        <Field label="終了(空欄なら「現在」)">
+        <Field label="終了(空欄なら「現在」/ 開始と同じ値なら単発の出来事)">
           <input
             name="endLabel"
             defaultValue={entry?.endLabel ?? ""}
