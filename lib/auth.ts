@@ -1,4 +1,5 @@
 import { currentUser } from "@clerk/nextjs/server";
+import { cache } from "react";
 
 /**
  * 管理画面へのアクセスを許可するメールアドレス。
@@ -6,7 +7,8 @@ import { currentUser } from "@clerk/nextjs/server";
  */
 const DEFAULT_ADMIN_EMAILS = "ichinisanshi4@gmail.com";
 
-export async function isAdmin(): Promise<boolean> {
+/** layout とページの両方で呼ばれるため、同一リクエスト内の結果を共有する */
+export const isAdmin = cache(async (): Promise<boolean> => {
   const user = await currentUser();
   if (!user) return false;
   const allowed = (process.env.ADMIN_EMAILS ?? DEFAULT_ADMIN_EMAILS)
@@ -16,7 +18,7 @@ export async function isAdmin(): Promise<boolean> {
   return user.emailAddresses.some((e) =>
     allowed.includes(e.emailAddress.toLowerCase()),
   );
-}
+});
 
 /** サーバーアクション/管理ページの先頭で呼ぶ。管理者以外は例外を投げる。 */
 export async function requireAdmin(): Promise<void> {

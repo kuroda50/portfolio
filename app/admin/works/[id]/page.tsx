@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { WorkForm } from "@/components/admin/work-form";
+import { requireAdmin } from "@/lib/auth";
 import { db, works } from "@/lib/db";
 
 export default async function EditWorkPage({
@@ -8,6 +9,7 @@ export default async function EditWorkPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const { id } = await params;
   const workId = Number(id);
   if (!Number.isFinite(workId)) notFound();

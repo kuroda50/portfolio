@@ -2,9 +2,11 @@ import { asc, desc } from "drizzle-orm";
 import Link from "next/link";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { deleteWork, toggleWorkFlag } from "@/lib/actions/admin";
+import { requireAdmin } from "@/lib/auth";
 import { db, works } from "@/lib/db";
 
 export default async function AdminWorksPage() {
+  await requireAdmin();
   const allWorks = await db
     .select()
     .from(works)

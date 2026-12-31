@@ -2,10 +2,12 @@ import { desc } from "drizzle-orm";
 import Link from "next/link";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { deleteUpdate } from "@/lib/actions/admin";
+import { requireAdmin } from "@/lib/auth";
 import { formatDate } from "@/lib/date";
 import { db, updates } from "@/lib/db";
 
 export default async function AdminUpdatesPage() {
+  await requireAdmin();
   const allUpdates = await db
     .select()
     .from(updates)

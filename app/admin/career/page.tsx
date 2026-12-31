@@ -2,9 +2,11 @@ import { asc, desc } from "drizzle-orm";
 import Link from "next/link";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { deleteCareer } from "@/lib/actions/admin";
+import { requireAdmin } from "@/lib/auth";
 import { careerEntries, db } from "@/lib/db";
 
 export default async function AdminCareerPage() {
+  await requireAdmin();
   const entries = await db
     .select()
     .from(careerEntries)

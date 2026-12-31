@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { UpdateForm } from "@/components/admin/update-form";
+import { requireAdmin } from "@/lib/auth";
 import { db, updates } from "@/lib/db";
 
 export default async function EditUpdatePage({
@@ -8,6 +9,7 @@ export default async function EditUpdatePage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const { id } = await params;
   const updateId = Number(id);
   if (!Number.isFinite(updateId)) notFound();

@@ -2,6 +2,7 @@ import { desc } from "drizzle-orm";
 import Link from "next/link";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { deleteProposal } from "@/lib/actions/admin";
+import { requireAdmin } from "@/lib/auth";
 import { formatDate } from "@/lib/date";
 import { db, proposals, type Proposal } from "@/lib/db";
 
@@ -19,6 +20,7 @@ const statusLabels: Record<Proposal["status"], { label: string; cls: string }> =
   };
 
 export default async function AdminProposalsPage() {
+  await requireAdmin();
   const allProposals = await db
     .select()
     .from(proposals)

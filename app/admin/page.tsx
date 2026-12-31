@@ -1,6 +1,7 @@
 import { count, desc, eq } from "drizzle-orm";
 import Link from "next/link";
 import { ScanButton } from "@/components/admin/scan-button";
+import { requireAdmin } from "@/lib/auth";
 import { formatDateTime } from "@/lib/date";
 import {
   contactMessages,
@@ -16,6 +17,7 @@ async function countWhere(query: Promise<Array<{ value: number }>>) {
 }
 
 export default async function AdminDashboardPage() {
+  await requireAdmin();
   const [pendingProposals, publishedWorks, totalWorks, unreadMessages, lastScan] =
     await Promise.all([
       countWhere(

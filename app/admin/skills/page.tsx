@@ -2,9 +2,11 @@ import { asc } from "drizzle-orm";
 import Link from "next/link";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { deleteSkill } from "@/lib/actions/admin";
+import { requireAdmin } from "@/lib/auth";
 import { db, skills } from "@/lib/db";
 
 export default async function AdminSkillsPage() {
+  await requireAdmin();
   const allSkills = await db
     .select()
     .from(skills)

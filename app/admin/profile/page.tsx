@@ -1,7 +1,9 @@
 import { ProfileForm } from "@/components/admin/profile-form";
+import { requireAdmin } from "@/lib/auth";
 import { getProfile } from "@/lib/queries";
 
 export default async function AdminProfilePage() {
+  await requireAdmin();
   const profile = await getProfile();
 
   return (

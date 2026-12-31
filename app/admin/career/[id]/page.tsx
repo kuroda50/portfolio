@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { CareerForm } from "@/components/admin/career-form";
+import { requireAdmin } from "@/lib/auth";
 import { careerEntries, db } from "@/lib/db";
 
 export default async function EditCareerPage({
@@ -8,6 +9,7 @@ export default async function EditCareerPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const { id } = await params;
   const entryId = Number(id);
   if (!Number.isFinite(entryId)) notFound();

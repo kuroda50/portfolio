@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProposalReviewForm } from "@/components/admin/proposal-review-form";
+import { requireAdmin } from "@/lib/auth";
 import { formatDateTime } from "@/lib/date";
 import { db, proposals, works } from "@/lib/db";
 
@@ -16,6 +17,7 @@ export default async function ProposalDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const { id } = await params;
   const proposalId = Number(id);
   if (!Number.isFinite(proposalId)) notFound();

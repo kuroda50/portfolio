@@ -1,10 +1,12 @@
 import { desc } from "drizzle-orm";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { deleteMessage, toggleMessageRead } from "@/lib/actions/admin";
+import { requireAdmin } from "@/lib/auth";
 import { formatDateTime } from "@/lib/date";
 import { contactMessages, db } from "@/lib/db";
 
 export default async function AdminMessagesPage() {
+  await requireAdmin();
   const messages = await db
     .select()
     .from(contactMessages)
