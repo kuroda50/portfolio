@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# 本番コンテンツのバックアップと一時スクリプト
+/.content-backup/
+/scripts/_tmp-*
 
 # vercel
 .vercel

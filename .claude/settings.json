@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run build)",
+      "Bash(npm run check)",
+      "Bash(npm run db:backup)"
+    ],
+    "ask": [
+      "Bash(npm run db:push*)",
+      "Bash(npm run db:seed*)",
+      "Bash(npx drizzle-kit *)",
+      "Bash(npx tsx *)",
+      "Bash(npx vercel deploy *)",
+      "Bash(vercel deploy *)",
+      "Bash(git push *)",
+      "Bash(git push)"
+    ],
+    "deny": ["Read(./.env.local)"]
+  }
+}

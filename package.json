@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint --max-warnings=0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run lint && npm run build",
+    "db:backup": "tsx --env-file=.env.local scripts/backup-content.ts",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx scripts/seed.ts"
   },

@@ -54,5 +54,8 @@ npm run dev
 |---|---|
 | `npm run dev` | 開発サーバー |
 | `npm run build` | 本番ビルド |
+| `npm run check` | lint + 本番ビルド(型検査を含む) |
+| `npm run typecheck` | 型検査のみ |
+| `npm run db:backup` | 公開コンテンツを `.content-backup/` に JSON で保存(読み取りのみ) |
 | `npm run db:push` | Drizzle スキーマを DB に反映 |
 | `npm run db:seed` | 初期データ投入(冪等) |
