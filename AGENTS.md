@@ -12,7 +12,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## 変更の種類
 
-- **掲載内容**(作品・経歴・スキル・自己紹介・更新履歴)は DB にある。コードを探さず、`update-content` skill の手順で更新する。デプロイは不要。
+- **掲載内容**(作品・経歴・スキル・自己紹介)は DB にある。更新履歴 (`updates`) は公開ページを廃止しており、データと管理画面だけが残っている。コードを探さず、`update-content` skill の手順で更新する。デプロイは不要。
 - **見た目・機能**はコードを変更する。`main` への push で本番、他ブランチへの push で preview がデプロイされる。
 
 ## 本番 DB の扱い

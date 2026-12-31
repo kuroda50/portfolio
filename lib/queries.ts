@@ -4,7 +4,6 @@ import {
   db,
   profile,
   skills,
-  updates,
   works,
   type Skill,
 } from "@/lib/db";
@@ -50,12 +49,4 @@ export async function getCareerEntries() {
     .select()
     .from(careerEntries)
     .orderBy(asc(careerEntries.sortOrder), desc(careerEntries.id));
-}
-
-export async function getPublishedUpdates() {
-  return db
-    .select()
-    .from(updates)
-    .where(eq(updates.published, true))
-    .orderBy(desc(updates.date));
 }

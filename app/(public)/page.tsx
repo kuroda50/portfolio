@@ -1,17 +1,14 @@
 import Link from "next/link";
 import { WorkCard } from "@/components/work-card";
-import { formatDate } from "@/lib/date";
-import { getProfile, getPublishedUpdates, getPublishedWorks } from "@/lib/queries";
+import { getProfile, getPublishedWorks } from "@/lib/queries";
 
 export default async function HomePage() {
-  const [profile, works, updates] = await Promise.all([
+  const [profile, works] = await Promise.all([
     getProfile(),
     getPublishedWorks(),
-    getPublishedUpdates(),
   ]);
   const featured = works.filter((w) => w.featured);
   const others = works.filter((w) => !w.featured).slice(0, 4);
-  const latestUpdates = updates.slice(0, 3);
 
   return (
     <div className="flex flex-col gap-14">
@@ -69,33 +66,6 @@ export default async function HomePage() {
               <WorkCard key={work.id} work={work} />
             ))}
           </div>
-        </section>
-      )}
-
-      {latestUpdates.length > 0 && (
-        <section className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">近況</h2>
-            <Link
-              href="/updates"
-              className="text-sm text-accent hover:underline"
-            >
-              更新履歴へ →
-            </Link>
-          </div>
-          <ul className="flex flex-col gap-3">
-            {latestUpdates.map((update) => (
-              <li
-                key={update.id}
-                className="rounded-lg border border-border bg-card px-4 py-3"
-              >
-                <time className="text-xs text-muted">
-                  {formatDate(update.date)}
-                </time>
-                <p className="font-medium">{update.title}</p>
-              </li>
-            ))}
-          </ul>
         </section>
       )}
     </div>

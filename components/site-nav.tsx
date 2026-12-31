@@ -10,7 +10,6 @@ const links = [
   { href: "/about", label: "自己紹介" },
   { href: "/career", label: "経歴" },
   { href: "/skills", label: "スキル" },
-  { href: "/updates", label: "更新履歴" },
   { href: "/contact", label: "連絡先" },
 ];
 
